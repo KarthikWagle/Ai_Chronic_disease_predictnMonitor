@@ -1,0 +1,8 @@
+Pregnancies,Glucose,BloodPressure,SkinThickness,Insulin,BMI,DiabetesPedigreeFunction,Age,Result
+1.0,80.0,70.0,25.0,90.0,22.5,0.25,24.0,✅ Low Risk of Diabetes
+1.0,80.0,70.0,25.0,90.0,22.5,0.25,24.0,✅ Low Risk of Diabetes
+1.0,80.0,70.0,25.0,90.0,22.5,0.25,24.0,✅ Low Risk of Diabetes
+3.0,130.0,82.0,25.0,100.0,28.4,0.5,40.0,⚠️ High Risk of Diabetes
+3.0,130.0,82.0,25.0,100.0,28.4,0.5,40.0,⚠️ High Risk of Diabetes
+3.0,130.0,82.0,25.0,100.0,28.4,0.5,40.0,⚠️ High Risk of Diabetes
+3.0,130.0,82.0,25.0,100.0,28.4,0.5,45.0,⚠️ High Risk of Diabetes

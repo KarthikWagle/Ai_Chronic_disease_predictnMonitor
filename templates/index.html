@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Monitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === KEEPING YOUR DESIGN === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #e3f2fd 0%, #f1f8e9 100%); min-height: 100vh; display: flex; flex-direction: column; color: #333; }
+        header { background: linear-gradient(135deg, #2196F3 0%, #4CAF50 100%); color: white; padding: 2rem 1rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        header h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: 1px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        header p { font-size: 1rem; font-weight: 300; margin-top: 0.5rem; opacity: 0.95; }
+        nav { margin-top: 1rem; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; }
+        nav a:hover { text-decoration: underline; }
+        main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem; }
+        .container { background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); padding: 2.5rem; max-width: 900px; width: 100%; transition: transform 0.3s ease, box-shadow 0.3s ease; margin-bottom: 2rem; }
+        .container:hover { transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0,0,0,0.15); }
+        .form-section, .dashboard-section { margin-bottom: 2rem; }
+        .form-section h2, .dashboard-section h2 { color: #2196F3; font-size: 1.5rem; margin-bottom: 1.5rem; font-weight: 600; border-left: 4px solid #4CAF50; padding-left: 1rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.5rem; }
+        .input-group { display: flex; flex-direction: column; }
+        .input-group label { color: #555; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
+        .input-group input { padding: 0.9rem 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; font-family: 'Poppins', sans-serif; transition: all 0.3s ease; background: #fafafa; }
+        .input-group input:focus { outline: none; border-color: #2196F3; background: white; box-shadow: 0 0 0 3px rgba(33,150,243,0.1); }
+        .btn-predict { width: 100%; padding: 1.2rem; background: linear-gradient(135deg, #2196F3 0%, #4CAF50 100%); color: white; border: none; border-radius: 12px; font-size: 1.2rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-top: 1.5rem; box-shadow: 0 4px 15px rgba(33,150,243,0.3); text-transform: uppercase; letter-spacing: 1px; }
+        .btn-predict:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(33,150,243,0.4); }
+        .result-section { margin-top: 2rem; padding: 2rem; border-radius: 15px; background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%); text-align: center; border: 2px dashed #4CAF50; min-height: 120px; display: flex; flex-direction: column; justify-content: center; }
+        .result-section h3 { color: #2196F3; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 600; }
+        .result-text { font-size: 1.8rem; font-weight: 700; color: #4CAF50; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .result-text.high-risk { color: #f44336; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #2196F3; color: white; }
+        tr:nth-child(even) { background-color: #f5f5f5; }
+        footer { background: #2c3e50; color: white; text-align: center; padding: 1.5rem; font-size: 0.9rem; font-weight: 300; }
+        footer span { color: #4CAF50; font-weight: 500; }
+        @media (max-width:768px){ .form-grid{grid-template-columns:1fr;} .btn-predict{font-size:1rem;padding:1rem;} }
+        @media (max-width:480px){ header h1{font-size:1.5rem;} }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏥 AI Health Monitor</h1>
+    <p>Chronic Disease Risk Assessment using Advanced AI</p>
+    <nav>
+        <a href="#predict">Predict</a>
+        <a href="#dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+    <!-- Prediction Section -->
+    <div class="container" id="predict">
+        <form class="form-section" action="/predict" method="POST">
+            <h2>Patient Health Metrics</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="pregnancies">Pregnancies</label>
+                    <input type="number" id="pregnancies" name="pregnancies" placeholder="e.g., 2" min="0" step="1" required>
+                </div>
+                <div class="input-group">
+                    <label for="glucose">Glucose (mg/dL)</label>
+                    <input type="number" id="glucose" name="glucose" placeholder="e.g., 120" min="0" step="1" required>
+                </div>
+                <div class="input-group">
+                    <label for="bloodpressure">Blood Pressure (mm Hg)</label>
+                    <input type="number" id="bloodpressure" name="bloodpressure" placeholder="e.g., 80" min="0" step="1" required>
+                </div>
+                <div class="input-group">
+                    <label for="skinthickness">Skin Thickness (mm)</label>
+                    <input type="number" id="skinthickness" name="skinthickness" placeholder="e.g., 20" min="0" step="1" required>
+                </div>
+                <div class="input-group">
+                    <label for="insulin">Insulin (μU/mL)</label>
+                    <input type="number" id="insulin" name="insulin" placeholder="e.g., 79" min="0" step="0.1" required>
+                </div>
+                <div class="input-group">
+                    <label for="bmi">BMI (kg/m²)</label>
+                    <input type="number" id="bmi" name="bmi" placeholder="e.g., 25.5" min="0" step="0.1" required>
+                </div>
+                <div class="input-group">
+                    <label for="dpf">Diabetes Pedigree Function</label>
+                    <input type="number" id="dpf" name="dpf" placeholder="e.g., 0.627" min="0" step="0.001" required>
+                </div>
+                <div class="input-group">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" name="age" placeholder="e.g., 45" min="0" step="1" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-predict">Predict Risk</button>
+        </form>
+
+        <div class="result-section">
+            <h3>Risk Assessment Result</h3>
+            <div class="result-text">{{ prediction_text or 'Awaiting Analysis...' }}</div>
+        </div>
+    </div>
+
+    <!-- Monitoring Dashboard Section -->
+    <div class="container" id="dashboard">
+        <div class="dashboard-section">
+            <h2>Patient Monitoring Dashboard</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pregnancies</th>
+                        <th>Glucose</th>
+                        <th>BP</th>
+                        <th>Skin</th>
+                        <th>Insulin</th>
+                        <th>BMI</th>
+                        <th>DPF</th>
+                        <th>Age</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in records %}
+                    <tr>
+                        {% for value in row %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 AI Health Monitor | Developed by <span>Karthik Wagle</span></p>
+</footer>
+
+</body>
+</html>
